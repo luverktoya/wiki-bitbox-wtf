@@ -1,0 +1,18 @@
+#!/bin/bash
+# Принимает tar со статикой из stdin и выкладывает релиз: /srv/<сайт>/releases/<время>, current -> новый релиз.
+# Вызывается только через authorized_keys (forced command), сайт задан аргументом.
+set -euo pipefail
+site="$1"
+[[ "$site" =~ ^[a-z0-9.-]+$ ]] || exit 2
+base="/srv/$site"
+rel="$base/releases/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$rel"
+trap 'rm -rf -- "$rel"' ERR
+tar -xz --no-same-owner --no-same-permissions -C "$rel"
+[ -s "$rel/index.html" ] || { echo "в архиве нет index.html" >&2; exit 1; }
+find "$rel" -type d -exec chmod 755 {} +
+find "$rel" -type f -exec chmod 644 {} +
+ln -sfn "$rel" "$base/current.tmp"
+mv -T "$base/current.tmp" "$base/current"
+ls -1dt "$base"/releases/* | tail -n +6 | xargs -r rm -rf --
+echo "выложено: $rel"
