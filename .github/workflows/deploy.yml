@@ -43,4 +43,4 @@ jobs:
           printf '%s\n' "$HOST_KEY" > ~/.ssh/known_hosts
           unset KEY HOST_KEY
           tar -C .output/public -czf - . | ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes deploy-wiki@89.39.121.102
-          curl -fsS --retry 3 --resolve wiki.bitbox.wtf:443:89.39.121.102 https://wiki.bitbox.wtf/ -o /dev/null
+          curl -fsSL --connect-timeout 10 --max-time 20 --retry 5 --retry-delay 3 --retry-all-errors --resolve wiki.bitbox.wtf:443:89.39.121.102 https://wiki.bitbox.wtf/ -o /dev/null
