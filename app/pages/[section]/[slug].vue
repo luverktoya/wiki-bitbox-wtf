@@ -76,7 +76,7 @@ onMounted(() => {
     for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)
     const first = toc.find(t => visible.has(t.id))
     if (first) activeId.value = first.id
-  }, { rootMargin: '-96px 0px -60% 0px' })
+  }, { rootMargin: '-24px 0px -60% 0px' })
   for (const t of toc) {
     const el = document.getElementById(t.id)
     if (el) observer.observe(el)

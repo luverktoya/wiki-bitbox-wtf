@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { wikiMarkdownPlugin } from './app/wiki/build/markdown'
-import { wikiFlat, wikiNav } from './app/wiki/nav'
+import { FIRST_PAGE, wikiFlat, wikiNav } from './app/wiki/nav'
 
 const publicDir = fileURLToPath(new URL('./public', import.meta.url))
 // Сборка для стейджа: WIKI_NOINDEX=1 закрывает весь сайт от поисковиков.
@@ -24,8 +24,10 @@ export default defineNuxtConfig({
     }
   },
   routeRules: {
+    // 302, а не 301: браузеры не запомнят навсегда, если первая статья сменится
+    '/': { redirect: { to: FIRST_PAGE, statusCode: 302 } },
     // Старые адреса вики внутри магазина
-    '/wiki': { redirect: { to: '/', statusCode: 301 } },
+    '/wiki': { redirect: { to: FIRST_PAGE, statusCode: 301 } },
     '/wiki/**': { redirect: { to: '/**', statusCode: 301 } },
     '/shots/**': { headers: { 'cache-control': 'public, max-age=604800' } },
     '/og/**': { headers: { 'cache-control': 'public, max-age=86400' } },

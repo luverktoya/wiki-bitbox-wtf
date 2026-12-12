@@ -33,7 +33,7 @@
   body { @apply bg-bg font-sans text-text antialiased; }
   button, summary { cursor: pointer; }
   :focus-visible { outline: 2px solid rgb(255 86 98 / .8); outline-offset: 2px; }
-  [id] { scroll-margin-top: 104px; }
+  [id] { scroll-margin-top: 32px; }
 }
 
 @utility shell { width: min(1500px, 100% - 64px); margin-inline: auto;
@@ -47,8 +47,6 @@
     letter-spacing: -.09em; white-space: nowrap; user-select: none;
     color: rgb(255 255 255 / .02); -webkit-text-stroke: 1px rgb(255 255 255 / .11);
   }
-  .marquee { display: flex; width: max-content; animation: marquee 110s linear infinite; }
-  .marquee > span { padding-right: .34em; }
 
   /* Команда, копируется по клику */
   .wk-cmd { display: inline; vertical-align: baseline; }
@@ -130,8 +128,6 @@
   .fade-enter-active, .fade-leave-active { transition: opacity .18s, translate .18s; }
   .fade-enter-from, .fade-leave-to { opacity: 0; translate: 0 8px; }
 }
-
-@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
 @media (max-width: 760px) {
   .wk-prose { font-size: 16px; }

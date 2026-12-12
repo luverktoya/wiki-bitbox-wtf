@@ -2,7 +2,6 @@
 export const SITE_URL = 'https://wiki.bitbox.wtf'
 export const SITE_NAME = 'Вики BitBox'
 export const SHOP_URL = 'https://shop.bitbox.wtf/'
-export const SERVER_IP = 'mc.bitbox.wtf'
 
 export const SOCIALS = [
   {
