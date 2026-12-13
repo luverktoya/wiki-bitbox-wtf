@@ -2,7 +2,7 @@
   "name": "Вики BitBox",
   "short_name": "Вики BitBox",
   "lang": "ru",
-  "start_url": "/start/about",
+  "start_url": "/",
   "display": "browser",
   "background_color": "#0c0c10",
   "theme_color": "#0c0c10",

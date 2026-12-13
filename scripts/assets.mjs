@@ -58,10 +58,11 @@ async function og(out, { title, eyebrow, shot }) {
 }
 
 await rm(`${pub}/og`, { recursive: true, force: true })
+await og(`${pub}/og/home.jpg`, { title: 'Гайд по BoxPvP', eyebrow: 'Minecraft-сервер BitBox', shot: '/shots/start-about-spawn.webp' })
 for (const s of wikiNav) await og(`${pub}/og/${s.id}.jpg`, { title: s.title, eyebrow: 'Раздел вики', shot: `/shots/${s.cover}.webp` })
 for (const p of wikiFlat) {
   const { meta, images } = compileWikiMarkdown(await readFile(`${root}app/wiki/content/${p.key}.md`, 'utf8'), pub)
   const shot = images.find(i => existsSync(pub + i)) ?? `/shots/${p.section.cover}.webp`
   await og(`${pub}/og/${p.key}.jpg`, { title: meta.title ?? p.title, eyebrow: p.section.title, shot })
 }
-console.log(`готово: ${wikiFlat.length + wikiNav.length} превью`)
+console.log(`готово: ${wikiFlat.length + wikiNav.length + 1} превью`)

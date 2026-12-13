@@ -47,6 +47,8 @@
     letter-spacing: -.09em; white-space: nowrap; user-select: none;
     color: rgb(255 255 255 / .02); -webkit-text-stroke: 1px rgb(255 255 255 / .11);
   }
+  .marquee { display: flex; width: max-content; animation: marquee 110s linear infinite; }
+  .marquee > span { padding-right: .34em; }
 
   /* Команда, копируется по клику */
   .wk-cmd { display: inline; vertical-align: baseline; }
@@ -129,7 +131,11 @@
   .fade-enter-from, .fade-leave-to { opacity: 0; translate: 0 8px; }
 }
 
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+
 @media (max-width: 760px) {
+  /* На телефоне фон стоит на месте: слои огромные и тормозят отрисовку картинок */
+  .marquee { animation: none; }
   .wk-prose { font-size: 16px; }
   .wk-prose h2 { margin-top: 44px; font-size: 28px; }
   .wk-anchor { display: none; }

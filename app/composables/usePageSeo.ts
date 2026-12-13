@@ -4,14 +4,14 @@ interface PageSeo {
   /** Полный <title>. */
   title: string
   description: string
-  /** Путь без домена и без слеша в конце. */
+  /** Путь без домена и без слеша в конце, главная: '/'. */
   path: string
   /** Картинка превью из public/og без расширения. */
   og: string
   type?: 'website' | 'article'
   updated?: string
   noindex?: boolean
-  /** Хлебные крошки: раздел, страница. */
+  /** Хлебные крошки без главной. */
   crumbs?: { name: string, path: string }[]
   /** Дополнительные узлы schema.org. */
   graph?: Record<string, unknown>[]
@@ -37,7 +37,7 @@ const website = {
   publisher: { '@id': organization['@id'] }
 }
 
-export const absoluteUrl = (path: string) => SITE_URL + path
+export const absoluteUrl = (path: string) => SITE_URL + (path === '/' ? '/' : path)
 
 export function usePageSeo(seo: PageSeo) {
   const url = absoluteUrl(seo.path)
@@ -73,7 +73,7 @@ export function usePageSeo(seo: PageSeo) {
     ? [{
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumbs`,
-        itemListElement: seo.crumbs.map((c, i) => ({
+        itemListElement: [{ name: 'Вики', path: '/' }, ...seo.crumbs].map((c, i) => ({
           '@type': 'ListItem', position: i + 1, name: c.name, item: absoluteUrl(c.path)
         }))
       }]

@@ -155,6 +155,3 @@ export const wikiFlat: WikiFlatPage[] = wikiNav.flatMap(section =>
     color: wikiPageColors[`${section.id}/${page.slug}`] ?? section.color
   }))
 )
-
-/** Главной страницы нет: корень сайта ведёт на первую статью. */
-export const FIRST_PAGE = wikiFlat[0]!.path

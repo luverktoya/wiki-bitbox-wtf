@@ -18,6 +18,7 @@ export default defineEventHandler(async (event) => {
 
   const latest = (rows: { updated?: string }[]) => rows.map(r => r.updated ?? '').sort().at(-1) || undefined
   const rows: { path: string, updated?: string, images: string[] }[] = [
+    { path: '/', updated: latest(pages), images: [] },
     ...wikiNav.map(s => ({ path: `/${s.id}`, updated: latest(pages.filter(p => p.section === s.id)), images: [] })),
     ...pages
   ]
