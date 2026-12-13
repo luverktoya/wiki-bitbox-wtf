@@ -45,9 +45,9 @@ jobs:
           tar -C .output/public -czf "$RUNNER_TEMP/site.tgz" .
           # Связь раннеров с хостингом иногда рвётся. Повтор безопасен: недокачанный архив сервер не публикует
           for try in 1 2 3 4 5; do
-            timeout 90 ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 deploy-wiki@89.39.121.102 < "$RUNNER_TEMP/site.tgz" && break
+            timeout 90 ssh -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 deploy-wiki@place.nya.pub < "$RUNNER_TEMP/site.tgz" && break
             echo "попытка $try не удалась"
             [ "$try" -lt 5 ] || exit 1
             sleep 5
           done
-          curl -fsSL --connect-timeout 10 --max-time 20 --retry 5 --retry-delay 3 --retry-all-errors --resolve wiki.bitbox.wtf:443:89.39.121.102 https://wiki.bitbox.wtf/ -o /dev/null
+          curl -fsSL --connect-timeout 10 --max-time 20 --retry 5 --retry-delay 3 --retry-all-errors -H 'Host: wiki.bitbox.wtf' http://place.nya.pub/ -o /dev/null
